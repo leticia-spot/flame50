@@ -502,14 +502,27 @@
 
       <div class="site-row">
         <div class="site-info">
-          <div class="site-name">EBS 중학 국어·영어</div>
-          <div class="site-sub">기초 문법 · 어휘가 문해력이다 무료 강좌</div>
+          <div class="site-name">EBS [중1] 포텐 국어</div>
+          <div class="site-sub">⭐ 16강부터 시작! (문법·어근·단어 짜임 16~29강)</div>
         </div>
         <div class="site-actions">
           <button class="step-btn" data-prog-dec="ebs_kor">−</button>
           <span class="step-val" id="prog-ebs_kor">0강</span>
           <button class="step-btn" data-prog-inc="ebs_kor">+</button>
-          <a class="go-link" href="https://mid.ebs.co.kr/e_school/zone/list?stdyTgCd=M1" target="_blank" rel="noopener">열기 ↗</a>
+          <a class="go-link" href="https://mid.ebs.co.kr/course/view?courseId=100006212" target="_blank" rel="noopener">열기 ↗</a>
+        </div>
+      </div>
+
+      <div class="site-row">
+        <div class="site-info">
+          <div class="site-name">EBS 빠작! 중학 국어 한자어휘</div>
+          <div class="site-sub">어근·한자어 어휘 보완 무료 강의</div>
+        </div>
+        <div class="site-actions">
+          <button class="step-btn" data-prog-dec="ebs_kor_hanja">−</button>
+          <span class="step-val" id="prog-ebs_kor_hanja">0강</span>
+          <button class="step-btn" data-prog-inc="ebs_kor_hanja">+</button>
+          <a class="go-link" href="https://mid.ebs.co.kr/premium/product/view?productId=427238" target="_blank" rel="noopener">열기 ↗</a>
         </div>
       </div>
     </div>
@@ -794,7 +807,7 @@
     });
   }
 
-  const PROG_UNITS = { ebs_voca: '강', classcard: '회', ebs_kor: '강' };
+  const PROG_UNITS = { ebs_voca: '강', classcard: '회', ebs_kor: '강', ebs_kor_hanja: '강' };
   const DAILY_EXTRAS = ['malhaevoca', 'math2p'];
   function renderProg() {
     Object.keys(PROG_UNITS).forEach(k => {
