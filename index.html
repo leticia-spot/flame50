@@ -135,10 +135,17 @@
   .timer-box.active { display: flex; }
   .timer-subj { font-size: 13px; font-weight: 700; color: #93c5fd; }
   .timer-clock { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
+  .timer-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .t-btn {
-    border: none; border-radius: 8px; padding: 8px 13px; font-size: 12.5px; font-weight: 800;
-    cursor: pointer; background: #ef4444; color: #fff;
+    border: none; border-radius: 9px; padding: 8px 12px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; background: #ffffff; color: #0f172a;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
   }
+  .t-btn.pause {
+    background: rgba(255,255,255,0.14); color: #f8fafc;
+    border: 1px solid rgba(255,255,255,0.2); box-shadow: none;
+  }
+  .t-btn.pause.paused { background: #fde68a; color: #78350f; border-color: #fde68a; }
 
   .clear-banner {
     display: none;
@@ -149,38 +156,85 @@
   }
   .clear-banner.show { display: block; }
 
-  .tasks { display: flex; flex-direction: column; gap: 10px; }
-  .task-card {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 13px;
-    background: #fff; transition: all 0.15s ease;
+  /* Subject Quest Blocks */
+  .subj-block {
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 13px;
+    margin-bottom: 10px;
+    background: #fff;
+    transition: all 0.15s ease;
   }
-  .task-card.done { background: var(--ok-bg); border-color: #6ee7b7; }
-  .task-card.running { border-color: #ef4444; background: #fef2f2; }
-  .task-main { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; cursor: pointer; }
-  .check-circle {
-    width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%;
-    border: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center;
-    font-size: 15px; font-weight: 800; color: transparent; background: #fff;
+  .subj-block.done {
+    background: var(--ok-bg);
+    border-color: #6ee7b7;
   }
-  .task-card.done .check-circle { background: var(--ok); border-color: var(--ok); color: #fff; }
-  .task-info { min-width: 0; }
-  .task-name { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .pill { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
-  .pill.math { background: var(--math-bg); color: var(--math); }
-  .pill.eng { background: var(--eng-bg); color: var(--eng); }
-  .pill.kor { background: var(--kor-bg); color: var(--kor); }
+  .subj-block.running {
+    border-color: #0f172a;
+    background: #f8fafc;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  }
+  .subj-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .subj-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .subj-name { font-size: 15px; font-weight: 800; }
+  .ratio-badge {
+    font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  }
+  .ratio-badge.math { background: var(--math-bg); color: var(--math); }
+  .ratio-badge.eng { background: var(--eng-bg); color: var(--eng); }
+  .ratio-badge.kor { background: var(--kor-bg); color: var(--kor); }
+  .ratio-badge.complete { background: var(--ok); color: #fff; }
   .min-badge {
     font-size: 11px; font-weight: 800; color: #047857;
     background: #d1fae5; padding: 2px 7px; border-radius: 6px;
   }
-  .task-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .study-btn {
-    flex-shrink: 0; border: none; border-radius: 10px; padding: 9px 12px;
-    font-size: 12.5px; font-weight: 800; cursor: pointer;
-    background: #0f172a; color: #fff;
+    flex-shrink: 0; border: 1.5px solid #0f172a; border-radius: 9px; padding: 7px 11px;
+    font-size: 12px; font-weight: 800; cursor: pointer;
+    background: #0f172a; color: #fff; transition: all 0.15s ease;
   }
-  .study-btn.stop { background: #ef4444; color: #fff; }
+  .study-btn.stop {
+    background: #ffffff; color: #0f172a; border-color: #cbd5e1;
+  }
+
+  .subj-bar {
+    height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 9px;
+  }
+  .subj-bar-fill {
+    height: 100%; width: 0%; border-radius: 999px; transition: width 0.25s ease;
+  }
+  .subj-bar-fill.math { background: var(--math); }
+  .subj-bar-fill.eng { background: var(--eng); }
+  .subj-bar-fill.kor { background: var(--kor); }
+  .subj-block.done .subj-bar-fill { background: var(--ok); }
+
+  .subq-list { display: flex; flex-direction: column; gap: 6px; }
+  .subq-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+    background: #f8fafc;
+  }
+  .subq-item.checked { background: #fff; border-color: #34d399; }
+  .subq-left {
+    display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; cursor: pointer;
+  }
+  .q-box {
+    width: 22px; height: 22px; border-radius: 7px; border: 2px solid #cbd5e1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; color: transparent; background: #fff; flex-shrink: 0;
+  }
+  .subq-item.checked .q-box { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .subq-text { min-width: 0; }
+  .subq-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .subq-sub { font-size: 11px; color: var(--muted); }
+  .subq-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .go-link {
+    text-decoration: none; background: #0f172a; color: #fff;
+    border-radius: 7px; padding: 5px 9px; font-size: 11px; font-weight: 700;
+  }
 
   .memo-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
   @media (min-width: 600px) { .memo-grid { grid-template-columns: 1fr 1fr; } }
@@ -230,15 +284,10 @@
   }
   .legend span { display: inline-flex; align-items: center; gap: 4px; }
 
-  /* Weekly Chart */
   .week-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
   .week-label { font-size: 13.5px; font-weight: 800; color: var(--ink); }
-  .week-summary {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px;
-  }
-  .ws-box {
-    border: 1px solid var(--line); border-radius: 10px; padding: 7px 5px; text-align: center; background: #f8fafc;
-  }
+  .week-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+  .ws-box { border: 1px solid var(--line); border-radius: 10px; padding: 7px 5px; text-align: center; background: #f8fafc; }
   .ws-val { font-size: 14px; font-weight: 800; }
   .ws-lbl { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
 
@@ -247,47 +296,16 @@
     align-items: end; height: 145px; padding: 10px 4px 0;
     border-bottom: 1.5px solid var(--line);
   }
-  .bar-col {
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%;
-  }
+  .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
   .bar-val { font-size: 10px; font-weight: 700; color: var(--muted); margin-bottom: 3px; min-height: 13px; }
   .bar-stack {
-    width: 100%; max-width: 28px;
-    display: flex; flex-direction: column-reverse;
-    border-radius: 6px 6px 0 0; overflow: hidden;
-    background: #f1f5f9;
+    width: 100%; max-width: 28px; display: flex; flex-direction: column-reverse;
+    border-radius: 6px 6px 0 0; overflow: hidden; background: #f1f5f9;
   }
   .seg-m { background: var(--math); }
   .seg-e { background: var(--eng); }
   .seg-k { background: var(--kor); }
   .bar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 5px; text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); }
-
-  .site-list { display: flex; flex-direction: column; gap: 8px; }
-  .site-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #f8fafc;
-  }
-  .site-info { min-width: 0; flex: 1; }
-  .site-name { font-size: 13.5px; font-weight: 800; color: var(--ink); }
-  .site-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-  .site-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-  .done-toggle-btn {
-    border: 1.5px solid var(--line); background: #fff; color: var(--muted);
-    border-radius: 9px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
-  }
-  .done-toggle-btn.on {
-    background: var(--ok); border-color: var(--ok); color: #fff;
-  }
-  .step-btn {
-    width: 28px; height: 28px; border-radius: 8px;
-    border: 1px solid var(--line); background: #fff; color: var(--ink);
-    font-size: 15px; font-weight: 800; cursor: pointer;
-  }
-  .step-val { min-width: 44px; text-align: center; font-size: 12.5px; font-weight: 800; color: #1d4ed8; }
-  .go-link {
-    text-decoration: none; background: #0f172a; color: #fff;
-    border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 700;
-  }
 
   .spark-layer { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
   .spark { position: absolute; font-size: 22px; animation: flyUp 1.1s ease-out forwards; }
@@ -304,7 +322,7 @@
     <div class="hero-top">
       <div>
         <h1>🔥 50분 불꽃 퀘스트</h1>
-        <p class="hero-sub">12/17(목) ~ 2/28(일) 겨울방학 74일 대장정</p>
+        <p class="hero-sub">12/17(목) ~ 2/28(일) | 수·영·국 퀘스트 다 깨면 불꽃 완성!</p>
       </div>
       <div class="flame-wrap lvl0" id="flameWrap">
         <svg class="flame-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -375,50 +393,129 @@
         <div class="timer-subj" id="timerSubj">수학 측정 중</div>
         <div class="timer-clock" id="timerClock">00:00</div>
       </div>
-      <button class="t-btn" id="timerStopBtn">⏹ 공부종료</button>
+      <div class="timer-btns">
+        <button class="t-btn pause" id="timerPauseBtn">⏸ 일시정지</button>
+        <button class="t-btn" id="timerStopBtn">⏹ 공부종료</button>
+      </div>
     </div>
 
-    <div class="clear-banner" id="clearBanner">🔥 오늘 50분 미션 클리어! 불꽃이 타올랐어요!</div>
+    <div class="clear-banner" id="clearBanner">🔥 수(1/1) · 영(3/3) · 국(2/2) 올클리어! 오늘 불꽃 완성!</div>
 
-    <div class="tasks">
-      <div class="task-card" id="card-math" data-subj="math">
-        <div class="task-main" data-toggle="math">
-          <div class="check-circle">✓</div>
-          <div class="task-info">
-            <div class="task-name">📐 수학 기초 <span class="pill math">목표 20분</span> <span class="min-badge" id="min-math">0분</span></div>
-            <div class="task-desc">초등 분수·연산 또는 중1-1 개념 1~2쪽</div>
-          </div>
+    <!-- 수학 (0/1) -->
+    <div class="subj-block" id="block-math">
+      <div class="subj-head">
+        <div class="subj-title-row">
+          <span class="subj-name">📐 수학</span>
+          <span class="ratio-badge math" id="ratio-math">0/1</span>
+          <span class="min-badge" id="min-math">0분</span>
         </div>
         <button class="study-btn" id="btn-math" data-study="math">▶ 공부시작</button>
       </div>
-
-      <div class="task-card" id="card-eng" data-subj="eng">
-        <div class="task-main" data-toggle="eng">
-          <div class="check-circle">✓</div>
-          <div class="task-info">
-            <div class="task-name">🔤 영어 단어·문법 <span class="pill eng">목표 15분</span> <span class="min-badge" id="min-eng">0분</span></div>
-            <div class="task-desc">기초 단어 10개 소리 듣기 + 얇은 문법 1쪽</div>
+      <div class="subj-bar"><div class="subj-bar-fill math" id="bar-math"></div></div>
+      <div class="subq-list">
+        <div class="subq-item" id="subq-math2p">
+          <div class="subq-left" data-quest="math2p">
+            <div class="q-box">✓</div>
+            <div class="subq-text">
+              <div class="subq-name">📘 수학문제집 2장 이상 풀기</div>
+              <div class="subq-sub" id="sub-math2p">누적 0일 수료</div>
+            </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 영어 (0/3) -->
+    <div class="subj-block" id="block-eng">
+      <div class="subj-head">
+        <div class="subj-title-row">
+          <span class="subj-name">🔤 영어</span>
+          <span class="ratio-badge eng" id="ratio-eng">0/3</span>
+          <span class="min-badge" id="min-eng">0분</span>
         </div>
         <button class="study-btn" id="btn-eng" data-study="eng">▶ 공부시작</button>
       </div>
-
-      <div class="task-card" id="card-kor" data-subj="kor">
-        <div class="task-main" data-toggle="kor">
-          <div class="check-circle">✓</div>
-          <div class="task-info">
-            <div class="task-name">📖 국어 어휘·독해 <span class="pill kor">목표 15분</span> <span class="min-badge" id="min-kor">0분</span></div>
-            <div class="task-desc">교과 어휘 5개 + 비문학 지문 1개 읽기</div>
+      <div class="subj-bar"><div class="subj-bar-fill eng" id="bar-eng"></div></div>
+      <div class="subq-list">
+        <div class="subq-item" id="subq-malhaevoca">
+          <div class="subq-left" data-quest="malhaevoca">
+            <div class="q-box">✓</div>
+            <div class="subq-text">
+              <div class="subq-name">📱 말해보카 오늘 분량 수료</div>
+              <div class="subq-sub" id="sub-malhaevoca">누적 0일 수료</div>
+            </div>
           </div>
         </div>
+        <div class="subq-item" id="subq-ebs_voca">
+          <div class="subq-left" data-quest="ebs_voca">
+            <div class="q-box">✓</div>
+            <div class="subq-text">
+              <div class="subq-name">🎧 EBS [중1] 포텐 영단어</div>
+              <div class="subq-sub" id="sub-ebs_voca">누적 0일 수료 · 하루 8분</div>
+            </div>
+          </div>
+          <div class="subq-right">
+            <a class="go-link" href="https://mid.ebs.co.kr/course/view?courseId=100006209" target="_blank" rel="noopener">열기 ↗</a>
+          </div>
+        </div>
+        <div class="subq-item" id="subq-classcard">
+          <div class="subq-left" data-quest="classcard">
+            <div class="q-box">✓</div>
+            <div class="subq-text">
+              <div class="subq-name">🎮 클래스카드 영단어 퀴즈</div>
+              <div class="subq-sub" id="sub-classcard">누적 0일 수료 · 발음 퀴즈</div>
+            </div>
+          </div>
+          <div class="subq-right">
+            <a class="go-link" href="https://www.classcard.net" target="_blank" rel="noopener">열기 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 국어 (0/2) -->
+    <div class="subj-block" id="block-kor">
+      <div class="subj-head">
+        <div class="subj-title-row">
+          <span class="subj-name">📖 국어</span>
+          <span class="ratio-badge kor" id="ratio-kor">0/2</span>
+          <span class="min-badge" id="min-kor">0분</span>
+        </div>
         <button class="study-btn" id="btn-kor" data-study="kor">▶ 공부시작</button>
+      </div>
+      <div class="subj-bar"><div class="subj-bar-fill kor" id="bar-kor"></div></div>
+      <div class="subq-list">
+        <div class="subq-item" id="subq-ebs_kor">
+          <div class="subq-left" data-quest="ebs_kor">
+            <div class="q-box">✓</div>
+            <div class="subq-text">
+              <div class="subq-name">📺 EBS [중1] 포텐 국어</div>
+              <div class="subq-sub" id="sub-ebs_kor">⭐ 16강부터 시작! (문법·어근) · 누적 0일</div>
+            </div>
+          </div>
+          <div class="subq-right">
+            <a class="go-link" href="https://mid.ebs.co.kr/course/view?courseId=100006212" target="_blank" rel="noopener">열기 ↗</a>
+          </div>
+        </div>
+        <div class="subq-item" id="subq-ebs_kor_hanja">
+          <div class="subq-left" data-quest="ebs_kor_hanja">
+            <div class="q-box">✓</div>
+            <div class="subq-text">
+              <div class="subq-name">📚 EBS 빠작! 중학 국어 한자어휘</div>
+              <div class="subq-sub" id="sub-ebs_kor_hanja">어근·한자어 보완 · 누적 0일</div>
+            </div>
+          </div>
+          <div class="subq-right">
+            <a class="go-link" href="https://mid.ebs.co.kr/premium/product/view?productId=427238" target="_blank" rel="noopener">열기 ↗</a>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="memo-grid">
       <div>
         <label class="field-label" for="dayNote">📝 오늘 공부 한 줄 기록</label>
-        <input class="input-box" id="dayNote" type="text" placeholder="예: 수학 p.12, 영단어 10개 완료">
+        <input class="input-box" id="dayNote" type="text" placeholder="예: 포텐 국어 16강, 수학 2장 완료">
       </div>
       <div>
         <label class="field-label" for="rewardNote">🎁 목표 달성 보상 약속</label>
@@ -441,90 +538,10 @@
     </div>
     <div class="cal-grid" id="calGrid"></div>
     <div class="legend">
-      <span><i class="dot m on"></i> 수학</span>
-      <span><i class="dot e on"></i> 영어</span>
-      <span><i class="dot k on"></i> 국어</span>
-      <span>🔥 3과목 모두 클리어</span>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-title">
-      <span>🔗 학습 사이트 &amp; 진도 체크</span>
-      <span style="font-size:11px; color:#64748b; font-weight:600;">듣고 와서 +1 눌러 기록</span>
-    </div>
-    <div class="site-list">
-      <div class="site-row">
-        <div class="site-info">
-          <div class="site-name">📱 말해보카 수료</div>
-          <div class="site-sub" id="sub-malhaevoca">선택한 날짜 수료 체크 (누적 0일)</div>
-        </div>
-        <div class="site-actions">
-          <button class="done-toggle-btn" id="btn-malhaevoca" data-daily-done="malhaevoca">미완료</button>
-        </div>
-      </div>
-
-      <div class="site-row">
-        <div class="site-info">
-          <div class="site-name">📘 수학문제집 2장 이상 풀기</div>
-          <div class="site-sub" id="sub-math2p">선택한 날짜 수료 체크 (누적 0일)</div>
-        </div>
-        <div class="site-actions">
-          <button class="done-toggle-btn" id="btn-math2p" data-daily-done="math2p">미완료</button>
-        </div>
-      </div>
-
-      <div class="site-row">
-        <div class="site-info">
-          <div class="site-name">EBS 중1 포텐 영단어</div>
-          <div class="site-sub">하루 8분 무료 영단어 강의 (총 60강)</div>
-        </div>
-        <div class="site-actions">
-          <button class="step-btn" data-prog-dec="ebs_voca">−</button>
-          <span class="step-val" id="prog-ebs_voca">0강</span>
-          <button class="step-btn" data-prog-inc="ebs_voca">+</button>
-          <a class="go-link" href="https://mid.ebs.co.kr/course/view?courseId=100006209" target="_blank" rel="noopener">열기 ↗</a>
-        </div>
-      </div>
-
-      <div class="site-row">
-        <div class="site-info">
-          <div class="site-name">클래스카드 영단어 퀴즈</div>
-          <div class="site-sub">발음 듣고 뜻 맞히기 게임 학습</div>
-        </div>
-        <div class="site-actions">
-          <button class="step-btn" data-prog-dec="classcard">−</button>
-          <span class="step-val" id="prog-classcard">0회</span>
-          <button class="step-btn" data-prog-inc="classcard">+</button>
-          <a class="go-link" href="https://www.classcard.net" target="_blank" rel="noopener">열기 ↗</a>
-        </div>
-      </div>
-
-      <div class="site-row">
-        <div class="site-info">
-          <div class="site-name">EBS [중1] 포텐 국어</div>
-          <div class="site-sub">⭐ 16강부터 시작! (문법·어근·단어 짜임 16~29강)</div>
-        </div>
-        <div class="site-actions">
-          <button class="step-btn" data-prog-dec="ebs_kor">−</button>
-          <span class="step-val" id="prog-ebs_kor">0강</span>
-          <button class="step-btn" data-prog-inc="ebs_kor">+</button>
-          <a class="go-link" href="https://mid.ebs.co.kr/course/view?courseId=100006212" target="_blank" rel="noopener">열기 ↗</a>
-        </div>
-      </div>
-
-      <div class="site-row">
-        <div class="site-info">
-          <div class="site-name">EBS 빠작! 중학 국어 한자어휘</div>
-          <div class="site-sub">어근·한자어 어휘 보완 무료 강의</div>
-        </div>
-        <div class="site-actions">
-          <button class="step-btn" data-prog-dec="ebs_kor_hanja">−</button>
-          <span class="step-val" id="prog-ebs_kor_hanja">0강</span>
-          <button class="step-btn" data-prog-inc="ebs_kor_hanja">+</button>
-          <a class="go-link" href="https://mid.ebs.co.kr/premium/product/view?productId=427238" target="_blank" rel="noopener">열기 ↗</a>
-        </div>
-      </div>
+      <span><i class="dot m on"></i> 수학(1/1)</span>
+      <span><i class="dot e on"></i> 영어(3/3)</span>
+      <span><i class="dot k on"></i> 국어(2/2)</span>
+      <span>🔥 올클리어 불꽃</span>
     </div>
   </section>
 
@@ -544,7 +561,7 @@
       <div class="ws-box"><div class="ws-val" id="wsKor" style="color:var(--kor);">0분</div><div class="ws-lbl">국어</div></div>
     </div>
     <div class="chart-wrap" id="weekChart"></div>
-    <div class="bar-days" id="weekChartDays">
+    <div class="bar-days">
       <div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div><div>일</div>
     </div>
     <div class="legend">
@@ -562,6 +579,20 @@
   const END_STR = '2027-02-28';
   const TOTAL_GOAL_DAYS = 74;
 
+  const QUESTS = {
+    math: ['math2p'],
+    eng: ['malhaevoca', 'ebs_voca', 'classcard'],
+    kor: ['ebs_kor', 'ebs_kor_hanja']
+  };
+  const QUEST_NOTES = {
+    math2p: '누적 {n}일 수료',
+    malhaevoca: '누적 {n}일 수료',
+    ebs_voca: '누적 {n}일 수료 · 하루 8분',
+    classcard: '누적 {n}일 수료 · 발음 퀴즈',
+    ebs_kor: '⭐ 16강부터 시작! (문법·어근) · 누적 {n}일',
+    ebs_kor_hanja: '어근·한자어 보완 · 누적 {n}일'
+  };
+
   function fmtDate(d) {
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -578,19 +609,27 @@
   if (!['2026-12', '2027-01', '2027-02'].includes(calYM)) calYM = '2026-12';
   let weekOffset = 0;
 
-  function keySubj(dateStr, subj) { return `study50_${dateStr}_${subj}`; }
+  function keyQuest(dateStr, q) { return `study50_${dateStr}_${q}`; }
   function keyMin(dateStr, subj) { return `study50_min_${dateStr}_${subj}`; }
   function keyNote(dateStr) { return `study50_note_${dateStr}`; }
   const REWARD_KEY = 'study50_reward_goal';
 
-  function isDone(dateStr, subj) {
-    return localStorage.getItem(keySubj(dateStr, subj)) === '1';
+  function isQuestDone(dateStr, q) {
+    return localStorage.getItem(keyQuest(dateStr, q)) === '1';
+  }
+  function getSubjProgress(dateStr, subj) {
+    const list = QUESTS[subj];
+    let done = 0;
+    list.forEach(q => { if (isQuestDone(dateStr, q)) done++; });
+    return { done, total: list.length, complete: done === list.length };
+  }
+  function isCleared(dateStr) {
+    return getSubjProgress(dateStr, 'math').complete &&
+           getSubjProgress(dateStr, 'eng').complete &&
+           getSubjProgress(dateStr, 'kor').complete;
   }
   function getMin(dateStr, subj) {
     return Number(localStorage.getItem(keyMin(dateStr, subj)) || '0');
-  }
-  function isCleared(dateStr) {
-    return isDone(dateStr, 'math') && isDone(dateStr, 'eng') && isDone(dateStr, 'kor');
   }
 
   function burstFlames() {
@@ -617,10 +656,11 @@
     { id: 'd50', icon: '👑', name: '방학 전설', cond: '누적 50일+', check: (tot) => tot >= 50 }
   ];
 
-  // Active stopwatch state (Date.now based so it stays accurate even if screen sleeps)
   let activeSubj = null;
   let activeDate = null;
   let activeStartMs = 0;
+  let activeAccumMs = 0;
+  let isPaused = false;
   let tickTimer = null;
 
   function renderDay() {
@@ -633,17 +673,42 @@
 
     let totalDayMin = 0;
     ['math', 'eng', 'kor'].forEach(s => {
-      const card = document.getElementById('card-' + s);
+      const prog = getSubjProgress(selectedDate, s);
       const mins = getMin(selectedDate, s);
       totalDayMin += mins;
-      card.classList.toggle('done', isDone(selectedDate, s));
+
+      const block = document.getElementById('block-' + s);
+      block.classList.toggle('done', prog.complete);
       const isRunning = activeSubj === s && activeDate === selectedDate;
-      card.classList.toggle('running', isRunning);
+      block.classList.toggle('running', isRunning);
+
+      const ratioEl = document.getElementById('ratio-' + s);
+      ratioEl.textContent = prog.complete ? `${prog.done}/${prog.total} 완료` : `${prog.done}/${prog.total}`;
+      ratioEl.classList.toggle('complete', prog.complete);
+
+      document.getElementById('bar-' + s).style.width = Math.round((prog.done / prog.total) * 100) + '%';
       document.getElementById('min-' + s).textContent = mins + '분';
+
       const btn = document.getElementById('btn-' + s);
       btn.textContent = isRunning ? '⏹ 공부종료' : '▶ 공부시작';
       btn.classList.toggle('stop', isRunning);
+
+      QUESTS[s].forEach(q => {
+        const item = document.getElementById('subq-' + q);
+        if (item) item.classList.toggle('checked', isQuestDone(selectedDate, q));
+        let cnt = 0;
+        const st = parseDate(START_STR);
+        const en = parseDate(END_STR);
+        for (let dt = new Date(st); dt <= en; dt.setDate(dt.getDate() + 1)) {
+          if (isQuestDone(fmtDate(dt), q)) cnt++;
+        }
+        const subEl = document.getElementById('sub-' + q);
+        if (subEl && QUEST_NOTES[q]) {
+          subEl.textContent = QUEST_NOTES[q].replace('{n}', cnt);
+        }
+      });
     });
+
     document.getElementById('dayTotalMin').textContent = totalDayMin + '분';
     document.getElementById('clearBanner').classList.toggle('show', isCleared(selectedDate));
     document.getElementById('dayNote').value = localStorage.getItem(keyNote(selectedDate)) || '';
@@ -728,9 +793,9 @@
     for (let day = 1; day <= lastDay; day++) {
       const ds = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
       const cell = document.createElement('div');
-      const mOn = isDone(ds, 'math');
-      const eOn = isDone(ds, 'eng');
-      const kOn = isDone(ds, 'kor');
+      const mOn = getSubjProgress(ds, 'math').complete;
+      const eOn = getSubjProgress(ds, 'eng').complete;
+      const kOn = getSubjProgress(ds, 'kor').complete;
       const clr = mOn && eOn && kOn;
       const inRange = ds >= START_STR && ds <= END_STR;
       let flag = '';
@@ -767,7 +832,7 @@
 
     let sumM = 0, sumE = 0, sumK = 0;
     const days = [];
-    let maxDay = 50; // at least 50min scale
+    let maxDay = 50;
     for (let i = 0; i < 7; i++) {
       const d = new Date(mon);
       d.setDate(mon.getDate() + i);
@@ -807,53 +872,54 @@
     });
   }
 
-  const PROG_UNITS = { ebs_voca: '강', classcard: '회', ebs_kor: '강', ebs_kor_hanja: '강' };
-  const DAILY_EXTRAS = ['malhaevoca', 'math2p'];
-  function renderProg() {
-    Object.keys(PROG_UNITS).forEach(k => {
-      const val = Number(localStorage.getItem('study50_prog_' + k) || '0');
-      const el = document.getElementById('prog-' + k);
-      if (el) el.textContent = val + PROG_UNITS[k];
-    });
-    DAILY_EXTRAS.forEach(k => {
-      const done = localStorage.getItem(`study50_${selectedDate}_${k}`) === '1';
-      let cnt = 0;
-      const start = parseDate(START_STR);
-      const end = parseDate(END_STR);
-      for (let dt = new Date(start); dt <= end; dt.setDate(dt.getDate() + 1)) {
-        if (localStorage.getItem(`study50_${fmtDate(dt)}_${k}`) === '1') cnt++;
-      }
-      const btn = document.getElementById('btn-' + k);
-      const sub = document.getElementById('sub-' + k);
-      if (btn) {
-        btn.classList.toggle('on', done);
-        btn.textContent = done ? '✓ 수료 완료' : '미완료';
-      }
-      if (sub) sub.textContent = `선택한 날짜 수료 체크 (누적 ${cnt}일)`;
-    });
-  }
-
   function renderAll() {
     renderDay();
     renderStatsAndBadges();
     renderCalendar();
     renderWeeklyChart();
-    renderProg();
   }
 
   const SUBJ_NAMES = { math: '📐 수학 측정 중', eng: '🔤 영어 측정 중', kor: '📖 국어 측정 중' };
+  const SUBJ_PAUSED_NAMES = { math: '📐 수학 일시정지', eng: '🔤 영어 일시정지', kor: '📖 국어 일시정지' };
+
+  function getElapsedMs() {
+    if (!activeSubj) return 0;
+    return activeAccumMs + (isPaused ? 0 : Math.max(0, Date.now() - activeStartMs));
+  }
 
   function updateClockDisplay() {
     if (!activeSubj) return;
-    const sec = Math.max(0, Math.floor((Date.now() - activeStartMs) / 1000));
+    const sec = Math.max(0, Math.floor(getElapsedMs() / 1000));
     const mm = String(Math.floor(sec / 60)).padStart(2, '0');
     const ss = String(sec % 60).padStart(2, '0');
     document.getElementById('timerClock').textContent = `${mm}:${ss}`;
   }
 
+  function togglePause() {
+    if (!activeSubj) return;
+    const pauseBtn = document.getElementById('timerPauseBtn');
+    if (!isPaused) {
+      activeAccumMs += Math.max(0, Date.now() - activeStartMs);
+      isPaused = true;
+      clearInterval(tickTimer);
+      tickTimer = null;
+      document.getElementById('timerSubj').textContent = SUBJ_PAUSED_NAMES[activeSubj];
+      pauseBtn.textContent = '▶ 재개';
+      pauseBtn.classList.add('paused');
+    } else {
+      activeStartMs = Date.now();
+      isPaused = false;
+      document.getElementById('timerSubj').textContent = SUBJ_NAMES[activeSubj];
+      pauseBtn.textContent = '⏸ 일시정지';
+      pauseBtn.classList.remove('paused');
+      tickTimer = setInterval(updateClockDisplay, 1000);
+    }
+    updateClockDisplay();
+  }
+
   function finishStudy() {
     if (!activeSubj) return;
-    const sec = Math.max(0, Math.floor((Date.now() - activeStartMs) / 1000));
+    const sec = Math.max(0, Math.floor(getElapsedMs() / 1000));
     const addMin = sec >= 10 ? Math.max(1, Math.round(sec / 60)) : 1;
     const targetDate = activeDate;
     const targetSubj = activeSubj;
@@ -862,15 +928,16 @@
     tickTimer = null;
     activeSubj = null;
     activeDate = null;
+    activeAccumMs = 0;
+    isPaused = false;
     document.getElementById('timerBox').classList.remove('active');
+    const pauseBtn = document.getElementById('timerPauseBtn');
+    pauseBtn.textContent = '⏸ 일시정지';
+    pauseBtn.classList.remove('paused');
 
-    const wasClr = isCleared(targetDate);
     const prevMin = getMin(targetDate, targetSubj);
     localStorage.setItem(keyMin(targetDate, targetSubj), String(prevMin + addMin));
-    localStorage.setItem(keySubj(targetDate, targetSubj), '1');
-
     renderAll();
-    if (!wasClr && isCleared(targetDate)) burstFlames();
   }
 
   function startStudy(subj) {
@@ -878,13 +945,16 @@
       finishStudy();
       return;
     }
-    if (activeSubj) {
-      finishStudy();
-    }
+    if (activeSubj) finishStudy();
     activeSubj = subj;
     activeDate = selectedDate;
+    activeAccumMs = 0;
+    isPaused = false;
     activeStartMs = Date.now();
     document.getElementById('timerSubj').textContent = SUBJ_NAMES[subj];
+    const pauseBtn = document.getElementById('timerPauseBtn');
+    pauseBtn.textContent = '⏸ 일시정지';
+    pauseBtn.classList.remove('paused');
     document.getElementById('timerBox').classList.add('active');
     updateClockDisplay();
     tickTimer = setInterval(updateClockDisplay, 1000);
@@ -894,13 +964,14 @@
   document.querySelectorAll('[data-study]').forEach(btn => {
     btn.addEventListener('click', () => startStudy(btn.dataset.study));
   });
+  document.getElementById('timerPauseBtn').addEventListener('click', togglePause);
   document.getElementById('timerStopBtn').addEventListener('click', finishStudy);
 
-  document.querySelectorAll('[data-toggle]').forEach(el => {
+  document.querySelectorAll('[data-quest]').forEach(el => {
     el.addEventListener('click', () => {
       const wasClr = isCleared(selectedDate);
-      const subj = el.dataset.toggle;
-      const k = keySubj(selectedDate, subj);
+      const q = el.dataset.quest;
+      const k = keyQuest(selectedDate, q);
       if (localStorage.getItem(k) === '1') localStorage.removeItem(k);
       else localStorage.setItem(k, '1');
       const nowClr = isCleared(selectedDate);
@@ -951,32 +1022,6 @@
     btn.addEventListener('click', () => {
       calYM = btn.dataset.ym;
       renderCalendar();
-    });
-  });
-
-  document.querySelectorAll('[data-prog-inc]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const k = btn.dataset.progInc;
-      const val = Number(localStorage.getItem('study50_prog_' + k) || '0') + 1;
-      localStorage.setItem('study50_prog_' + k, String(val));
-      renderProg();
-    });
-  });
-  document.querySelectorAll('[data-prog-dec]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const k = btn.dataset.progDec;
-      const val = Math.max(0, Number(localStorage.getItem('study50_prog_' + k) || '0') - 1);
-      localStorage.setItem('study50_prog_' + k, String(val));
-      renderProg();
-    });
-  });
-
-  document.querySelectorAll('[data-daily-done]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const k = `study50_${selectedDate}_${btn.dataset.dailyDone}`;
-      if (localStorage.getItem(k) === '1') localStorage.removeItem(k);
-      else localStorage.setItem(k, '1');
-      renderProg();
     });
   });
 
